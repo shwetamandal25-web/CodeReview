@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Register from "./pages/Register";
@@ -36,23 +35,15 @@ function ProtectedRoute({ children }) {
 
 function App() {
     return (
-        <BrowserRouter
-            future={{
-                v7_startTransition: true,
-                v7_relativeSplatPath: true
-            }}
-        >
+        <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Navigate to="/register" replace />} />
-
                 <Route path="/register" element={<Register />} />
                 <Route path="/login" element={<Login />} />
-
                 <Route
                     path="/dashboard"
                     element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
                 />
-
                 <Route
                     path="/submit-code"
                     element={<ProtectedRoute><SubmitCode /></ProtectedRoute>}
@@ -72,21 +63,17 @@ function App() {
                     path="/my-codes"
                     element={<ProtectedRoute><MyCodes /></ProtectedRoute>}
                 />
-
                 <Route
                     path="/my-reviews"
                     element={<ProtectedRoute><MyReviews /></ProtectedRoute>}
                 />
-
                 <Route
                     path="/profile"
                     element={<ProtectedRoute><Profile /></ProtectedRoute>}
                 />
-
                 <Route path="*" element={<Navigate to="/register" replace />} />
             </Routes>
         </BrowserRouter>
     );
 }
-
 export default App;
